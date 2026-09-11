@@ -1,10 +1,10 @@
 using UnityEngine;
 
-public class Player : MonoBehaviour
+public class PlayerCameraScript : MonoBehaviour
 {
-    [SerializeField]
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    GameObject ui;
+    public GameObject PlayerCam;
+    public Transform CamPos;
     void Start()
     {
         
@@ -13,9 +13,6 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            ui.SetActive(true);
-        }
+        PlayerCam.transform.position = CamPos.position;
     }
 }
