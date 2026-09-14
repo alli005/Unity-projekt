@@ -53,4 +53,4 @@ public class PlayerMovement : MonoBehaviour
     }
 }
 
-youtube video: 6:34 FIRST PERSON MOVEMENT in 10 MINUTES Dave gamedevelopment
+//youtube video: 6:34 FIRST PERSON MOVEMENT in 10 MINUTES Dave gamedevelopment
