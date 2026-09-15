@@ -14,7 +14,7 @@ public class Item : MonoBehaviour
 
     public void OnTriggerEnter(Collider other)
     {
-        if(other.tag == "Item")
+        if(other.tag == "Player")
         {
             print("Touched " + other.name);
             other.transform.SetParent(backpack.transform);
