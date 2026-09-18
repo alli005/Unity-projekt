@@ -9,6 +9,7 @@ public class Weapon: Item
     private Animator animator;
     public Vector3 aimPos;
     public float waitBetweenShots;
+    public float reloadTime;
     public int maxMagSize;
     private int magSize;
     private bool canShoot = true;
@@ -33,7 +34,7 @@ protected override void Start()
             {
                 StartCoroutine(Shoot());
             }
-            if (Input.GetMouseButton(1))
+            if (Input.GetMouseButton(1) && !reloading)
             {
                 Debug.Log("Aim");
                 transform.localPosition = aimPos;
@@ -51,7 +52,7 @@ protected override void Start()
 
     private IEnumerator Shoot()
     {
-        if(magSize > 0 && canShoot == true)
+        if(magSize > 0 && canShoot == true && !reloading)
         {
             canShoot = false;
             Debug.Log("Shoot!");
@@ -71,7 +72,7 @@ protected override void Start()
             canShoot = false;
             transform.Rotate(-90f, 0f, 0f);
 
-            yield return new WaitForSeconds(3);
+            yield return new WaitForSeconds(reloadTime);
             transform.Rotate(90f, 0, 0f);
             magSize = maxMagSize;
             reloading = false;

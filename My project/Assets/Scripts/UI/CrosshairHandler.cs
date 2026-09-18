@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class CrosshairHandler : MonoBehaviour
 {
@@ -16,7 +17,10 @@ public class CrosshairHandler : MonoBehaviour
     }
     void Update()
     {
-        Ray ray = new Ray(playerCam.transform.position, playerCam.transform.forward);
+    }
+    void FixedUpdate()
+    {
+        Ray ray = new Ray(playerCam.transform.position + playerCam.transform.forward*0.1f, playerCam.transform.forward);
         if(Physics.Raycast(ray, out RaycastHit hit, maxDistance))
         {
             if (hit.transform.IsChildOf(groundeditems) && hit.transform.tag == "Item")
@@ -29,5 +33,6 @@ public class CrosshairHandler : MonoBehaviour
                 chText.enabled = false;
             }
         }
+        
     }
 }

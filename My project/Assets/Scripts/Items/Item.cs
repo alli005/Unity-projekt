@@ -3,6 +3,7 @@ using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UIElements;
 
+[RequireComponent(typeof(Rigidbody))]
 public class Item : MonoBehaviour
 {
     public Vector3 handPosition;
@@ -19,9 +20,10 @@ public class Item : MonoBehaviour
 
     public void OnTriggerEnter(Collider other)
     {
+        print("Touched " + other.name);
         if(other.tag == "Player" && inventoryFull == false)
         {
-            print("Touched " + other.name);
+            
             GetComponent<Rigidbody>().isKinematic = true;
             transform.SetParent(backpack.transform, false);
             transform.localPosition = handPosition;
