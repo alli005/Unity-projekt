@@ -8,6 +8,8 @@ public class PlayerMovement : MonoBehaviour
     private float movementSpeed;
     public float walkSpeed;
     public float sprintSpeed;
+    public float coyoteTime = 0.15f;
+    private float coyoteTimeCounter;
 
     public float groundDrag;
     [Header("Jumping")]
@@ -63,7 +65,7 @@ public class PlayerMovement : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        grounded = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.2f, whatIsGround); // kollar om marken är under oss och hur långt ifrån'
+        
         MovePlayer();
     }
 
@@ -73,7 +75,7 @@ public class PlayerMovement : MonoBehaviour
         horizontalInput = Input.GetAxisRaw("Horizontal");
         verticalInput = Input.GetAxisRaw("Vertical");  
 
-        if(Input.GetKey(jumpkey) && readyToJump && grounded)
+        if (Input.GetKeyDown(jumpkey) && readyToJump && coyoteTimeCounter > 0f)
         {
             readyToJump = false;
             Jump();
@@ -96,6 +98,17 @@ public class PlayerMovement : MonoBehaviour
     }
     void Update()
     {          
+        grounded = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.2f, whatIsGround); // kollar om marken är under oss och hur långt ifrån'
+
+        if (grounded)
+        {
+            coyoteTimeCounter = coyoteTime;
+        }
+        else
+        {
+            coyoteTimeCounter -= Time.deltaTime;
+        }
+
         MyInput();
         StateHandler();
         SpeedControl();
@@ -119,7 +132,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         //Sprinting
-        if(grounded && Input.GetKey(sprintKey))
+        else if(grounded && Input.GetKey(sprintKey))
         {
             state = MovementState.sprinting;
             movementSpeed = sprintSpeed;
@@ -161,6 +174,7 @@ public class PlayerMovement : MonoBehaviour
 
         //turn gravity off while slope
         rb.useGravity = !OnSlope();
+        //rb.useGravity = !OnSlope();
 
 
     }
@@ -211,4 +225,4 @@ public class PlayerMovement : MonoBehaviour
     }
 }
 
-//youtube video: 6:34 FIRST PERSON MOVEMENT in 10 MINUTES Dave gamedevelopment
+
