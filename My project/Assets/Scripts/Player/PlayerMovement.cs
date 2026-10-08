@@ -19,7 +19,7 @@ public class PlayerMovement : MonoBehaviour
     private bool readyToJump = true;   
 
     [Header("Crouching")]
-    public float crouchSpeed;
+    public float crouchSpeed;    
     public float crouchYScale;
     private float startYScale;
 
