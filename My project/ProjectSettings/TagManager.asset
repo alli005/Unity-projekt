@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - Item
+  - Door
+  - DoorLocked
   layers:
   - Default
   - TransparentFX

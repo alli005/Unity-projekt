@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.ProBuilder.Shapes;
 using UnityEngine.Rendering.Universal;
 
 public class CrosshairHandler : MonoBehaviour
@@ -9,24 +10,32 @@ public class CrosshairHandler : MonoBehaviour
     public GameObject playerCam;
     public float maxDistance;
     private Transform groundeditems;
+    public KeyCode pickUpKey = KeyCode.E;
+    public KeyCode doorInteract = KeyCode.F;
 
     void Start()
     {
         groundeditems = GameObject.Find("GroundedItems").transform;
         chText = GetComponent<TMP_Text>();
     }
-    void Update()
-    {
-    }
     void FixedUpdate()
     {
         Ray ray = new Ray(playerCam.transform.position + playerCam.transform.forward*0.1f, playerCam.transform.forward);
         if(Physics.Raycast(ray, out RaycastHit hit, maxDistance))
         {
+            //print( "Object name: " + hit.transform.name + "Object tag: " + hit.transform.tag);
             if (hit.transform.IsChildOf(groundeditems) && hit.transform.tag == "Item")
             {
-                chText.enabled = true;
-                chText.text = hit.transform.name;
+                DisplayText($"{hit.transform.name} {pickUpKey.ToString()}");
+            }
+            else if(hit.transform.tag == "Door")
+            {
+                DisplayText($"Door {doorInteract}");
+                hit.transform.GetComponent<DoorHandler>().Open();
+            }
+            else if (hit.transform.tag == "DoorLocked")
+            {
+                DisplayText($"Door (Locked) {doorInteract}");
             }
             else
             {
@@ -35,4 +44,10 @@ public class CrosshairHandler : MonoBehaviour
         }
         
     }
+    private void DisplayText(string HitText)
+    {
+        chText.enabled = true;
+        chText.text = HitText;
+    }
+
 }
