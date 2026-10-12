@@ -23,7 +23,7 @@ public class CrosshairHandler : MonoBehaviour
         Ray ray = new Ray(playerCam.transform.position + playerCam.transform.forward*0.1f, playerCam.transform.forward);
         if(Physics.Raycast(ray, out RaycastHit hit, maxDistance))
         {
-            //print( "Object name: " + hit.transform.name + "Object tag: " + hit.transform.tag);
+            print( "Object name: " + hit.transform.name + "Object tag: " + hit.transform.tag);
             if (hit.transform.IsChildOf(groundeditems) && hit.transform.tag == "Item")
             {
                 DisplayText($"{hit.transform.name} {pickUpKey.ToString()}");
@@ -31,7 +31,17 @@ public class CrosshairHandler : MonoBehaviour
             else if(hit.transform.tag == "Door")
             {
                 DisplayText($"Door {doorInteract}");
-                hit.transform.GetComponent<DoorHandler>().Open();
+                if (Input.GetKeyDown(doorInteract))
+                {
+                    if( hit.transform.parent.GetComponent<Animator>().GetBool("isOpen") == false)
+                    {
+                        hit.transform.parent.GetComponent<Animator>().SetBool("isOpen", true);
+                    }
+                    else
+                    {
+                        hit.transform.parent.GetComponent<Animator>().SetBool("isOpen", false);
+                    }
+                }
             }
             else if (hit.transform.tag == "DoorLocked")
             {
