@@ -18,7 +18,7 @@ public class CrosshairHandler : MonoBehaviour
         groundeditems = GameObject.Find("GroundedItems").transform;
         chText = GetComponent<TMP_Text>();
     }
-    void FixedUpdate()
+    void Update()
     {
         Ray ray = new Ray(playerCam.transform.position + playerCam.transform.forward*0.1f, playerCam.transform.forward);
         if(Physics.Raycast(ray, out RaycastHit hit, maxDistance))
@@ -47,10 +47,10 @@ public class CrosshairHandler : MonoBehaviour
             {
                 DisplayText($"Door (Locked) {doorInteract}");
             }
-            else
-            {
-                chText.enabled = false;
-            }
+        }
+        else
+        {
+            chText.enabled = false;
         }
         
     }
