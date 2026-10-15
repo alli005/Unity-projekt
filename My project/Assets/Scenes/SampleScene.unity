@@ -2114,7 +2114,7 @@ GameObject:
   - component: {fileID: 801112818}
   m_Layer: 0
   m_Name: ObjectName
-  m_TagString: Untagged
+  m_TagString: CrossHair
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2253,8 +2253,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerCam: {fileID: 330585543}
   maxDistance: 6
-  pickUpKey: 101
-  doorInteract: 102
 --- !u!1 &806310030
 GameObject:
   m_ObjectHideFlags: 0
@@ -2381,6 +2379,7 @@ MonoBehaviour:
   handPosition: {x: 0, y: 0, z: 0}
   backpack: {fileID: 0}
   dropPosition: {fileID: 0}
+  groundedItems: {fileID: 0}
   inventoryFull: 0
   isInInventory: 0
 --- !u!54 &806310036
@@ -2720,6 +2719,7 @@ GameObject:
   - component: {fileID: 930025919}
   - component: {fileID: 930025921}
   - component: {fileID: 930025922}
+  - component: {fileID: 930025923}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -2826,6 +2826,25 @@ CapsuleCollider:
   m_Height: 1
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &930025923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 930025917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0fd7613c7b31f8fbb9ccfbf76a65ae8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  backpack: {fileID: 305759307}
+  dropPos: {fileID: 902763365}
+  playerCam: {fileID: 330585543}
+  pickUpKey: 101
+  doorInteract: 102
+  crossHair: {fileID: 801112818}
+  maxDistance: 10
 --- !u!1 &969761878
 GameObject:
   m_ObjectHideFlags: 0
@@ -3314,6 +3333,7 @@ MonoBehaviour:
   handPosition: {x: 0.6, y: -0.4, z: 1}
   backpack: {fileID: 305759307}
   dropPosition: {fileID: 902763365}
+  groundedItems: {fileID: 0}
   inventoryFull: 0
   isInInventory: 0
 --- !u!65 &1170711041
@@ -4005,12 +4025,17 @@ MonoBehaviour:
   handPosition: {x: 0.6, y: -0.4, z: 1}
   backpack: {fileID: 305759307}
   dropPosition: {fileID: 902763365}
+  groundedItems: {fileID: 0}
   inventoryFull: 0
   isInInventory: 0
+  animator: {fileID: 0}
   aimPos: {x: 0, y: -0.21, z: 1}
   waitBetweenShots: 0.025
   reloadTime: 1
   maxMagSize: 10
+  magSize: 0
+  canShoot: 1
+  reloading: 0
 --- !u!65 &1496091345
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4096,6 +4121,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1552576397}
   - component: {fileID: 1552576398}
+  - component: {fileID: 1552576399}
   m_Layer: 0
   m_Name: DoorFrame
   m_TagString: Untagged
@@ -4142,6 +4168,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1552576399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1552576396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2eb9e5ae7b1e71beba3f0b057bd75367, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  open: 0
+  locked: 0
 --- !u!1 &1570296169
 GameObject:
   m_ObjectHideFlags: 0
