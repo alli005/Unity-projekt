@@ -1,5 +1,8 @@
+using NUnit.Framework;
 using TMPro.Examples;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Interact : MonoBehaviour
 {
@@ -9,8 +12,11 @@ public class Interact : MonoBehaviour
     private GameObject groundedItems;
     public KeyCode pickUpKey = KeyCode.E;
     public KeyCode doorInteract = KeyCode.F;
+    public KeyCode dropKey = KeyCode.G;
     public CrosshairHandler crossHair;
     public int maxDistance = 10;
+    public GameObject itemInBackpack;
+    private bool hasKey = false;
 
     void Start()
     {
@@ -28,7 +34,7 @@ public class Interact : MonoBehaviour
                 text = $"Door ({doorInteract.ToString()})";
                 if (Input.GetKeyDown(doorInteract))
                 {
-                    hit.transform.parent.transform.GetComponent<DoorHandler>().DoorInteract();
+                    hit.transform.parent.transform.GetComponent<DoorHandler>().DoorInteract(hasKey);
                 }
             }
             else if (hit.transform.IsChildOf(groundedItems.transform) && hit.transform.tag == "Item")
@@ -36,25 +42,55 @@ public class Interact : MonoBehaviour
                 text = hit.transform.name;
                 if (Input.GetKeyDown(pickUpKey))
                 {
-                    PickUp(hit.transform);
+                    if(backpack.transform.childCount != 1)
+                    {
+                        PickUp(hit.transform);  
+                    }
                 }
             }
             crossHair.DisplayText(text);
-            print( "Object name: " + hit.transform.name + "Object tag: " + hit.transform.tag);
+            //print( "Object name: " + hit.transform.name + "Object tag: " + hit.transform.tag);
         }
         else
         {
             text = "None";
             crossHair.DisplayText(text);
         }
+        if (Input.GetKeyDown(dropKey))
+        {
+            if(backpack.transform.childCount == 1)
+            {
+                Drop(backpack.transform.GetChild(0));    
+            }
+        }
     }
 
     private void PickUp(Transform item)
     {
+        itemInBackpack = item.gameObject;
         item.SetParent(backpack.transform);
         item.transform.GetComponent<Rigidbody>().isKinematic = true;
         item.transform.GetComponentInChildren<BoxCollider>().enabled = false;
         item.localPosition = Vector3.zero;
         item.localRotation = Quaternion.identity;
+        item.transform.GetComponent<ItemHandler>().IsInBackpack = true;
+        if(item.transform.name == "Key")
+        {
+            hasKey = true;
+        }
+    }
+    public void Drop(Transform item)
+    {
+        itemInBackpack = null;
+        item.SetParent(groundedItems.transform);
+        item.transform.GetComponentInChildren<BoxCollider>().enabled = true;
+        item.transform.GetComponent<Rigidbody>().isKinematic = false;
+        item.transform.GetComponent<ItemHandler>().IsInBackpack = false;
+        crossHair.DisplayDescription(string.Empty);
+        crossHair.DisplayTitle(string.Empty);
+        if(item.transform.name == "Key")
+        {
+            hasKey = false;
+        }
     }
 }

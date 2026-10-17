@@ -2,13 +2,15 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.ProBuilder.Shapes;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
 
 public class CrosshairHandler : MonoBehaviour
 {
     
     private TMP_Text chText;
     public GameObject playerCam;
-    public float maxDistance;
+    private TMP_Text titleText;
+    private TMP_Text descriptionText;
     private Transform groundeditems;
     // public KeyCode pickUpKey = KeyCode.E;
     // public KeyCode doorInteract = KeyCode.F;
@@ -17,6 +19,8 @@ public class CrosshairHandler : MonoBehaviour
     {
         groundeditems = GameObject.Find("GroundedItems").transform;
         chText = GetComponent<TMP_Text>();
+        titleText = transform.parent.Find("Title").GetComponent<TMP_Text>();
+        descriptionText = transform.parent.Find("Description").GetComponent<TMP_Text>();
     
     }
     // void Update()
@@ -63,5 +67,13 @@ public class CrosshairHandler : MonoBehaviour
         {
             chText.enabled = false;
         }
+    }
+    public void DisplayDescription(string inputText)
+    {
+        descriptionText.text = inputText;
+    }
+    public void DisplayTitle(string inputText)
+    {
+        titleText.text = inputText;
     }
 }
