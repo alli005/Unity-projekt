@@ -9,6 +9,7 @@ TagManager:
   - DoorLocked
   - CrossHair
   - Lock
+  - Button
   layers:
   - Default
   - TransparentFX

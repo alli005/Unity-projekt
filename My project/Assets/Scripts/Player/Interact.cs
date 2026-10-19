@@ -31,7 +31,14 @@ public class Interact : MonoBehaviour
         {
             if(hit.transform.tag == "Door")
             {
-                text = $"Door ({doorInteract.ToString()})";
+                if (hasKey)
+                {
+                    text = $"Unlock Door ({doorInteract.ToString()})";
+                }
+                else
+                {
+                    text = $"Door ({doorInteract.ToString()})";
+                }
                 if (Input.GetKeyDown(doorInteract))
                 {
                     hit.transform.parent.transform.GetComponent<DoorHandler>().DoorInteract(hasKey);
