@@ -6,6 +6,11 @@ using UnityEngine.UI;
 public class Flashlight: ItemHandler
 {
     public Light light;
+    private Animator animator;
+    private void Start()
+    {
+        //animator = ItemModel.transform.parent.transform.GetComponent<Animator>();
+    }
    
     private void Update()
     {
@@ -24,6 +29,7 @@ public class Flashlight: ItemHandler
     }
     private void LightOn()
     {
+        //animator.Play("FlashlightAnimation", 0, 0f);
         if(light.enabled == true)
         {
             light.enabled = false;

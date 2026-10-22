@@ -1,16 +1,17 @@
 using UnityEngine;
 
-public class PrisonGate : MonoBehaviour
+public class PrisonGate : ButtonHandler
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public GameObject door;
+    
+    public override void ButtonPressed()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        if (isActive)
+        {
+            base.ButtonPressed();
+            door.GetComponent<Animator>().Play("PrisonGateAnimation");
+            isActive = false;
+        }
     }
 }

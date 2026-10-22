@@ -10,6 +10,7 @@ public class Interact : MonoBehaviour
     public GameObject dropPos;
     public GameObject playerCam;
     private GameObject groundedItems;
+    private GameObject interactions;
     public KeyCode pickUpKey = KeyCode.E;
     public KeyCode doorInteract = KeyCode.F;
     public KeyCode dropKey = KeyCode.G;
@@ -21,6 +22,7 @@ public class Interact : MonoBehaviour
     void Start()
     {
         groundedItems = GameObject.Find("GroundedItems");
+        interactions = GameObject.Find("Interactions");
         crossHair = GameObject.FindGameObjectWithTag("Crosshair").GetComponent<CrosshairHandler>();
     }
     void Update()
@@ -55,8 +57,16 @@ public class Interact : MonoBehaviour
                     }
                 }
             }
+            else if (hit.transform.tag == "Button")
+            {
+                text = "Button " + doorInteract.ToString();
+                if (Input.GetKeyDown(doorInteract))
+                {
+                    hit.transform.GetComponent<ButtonHandler>().ButtonPressed();
+                }
+            }
             crossHair.DisplayText(text);
-            //print( "Object name: " + hit.transform.name + "Object tag: " + hit.transform.tag);
+           // print( "Object name: " + hit.transform.name + "Object tag: " + hit.transform.tag);
         }
         else
         {
