@@ -23,7 +23,7 @@ public class Interact : MonoBehaviour
     {
         groundedItems = GameObject.Find("GroundedItems");
         interactions = GameObject.Find("Interactions");
-        crossHair = GameObject.FindGameObjectWithTag("Crosshair").GetComponent<CrosshairHandler>();
+        //crossHair = GameObject.FindGameObjectWithTag("Crosshair").GetComponent<CrosshairHandler>();
     }
     void Update()
     {
