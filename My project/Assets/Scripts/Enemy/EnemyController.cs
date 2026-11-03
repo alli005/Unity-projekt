@@ -10,12 +10,17 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private float patrolWaitTime = 2f;
     [SerializeField] private float stopAtDistance = 0.5f;
 
+    private bool isPlaying;
     private NavMeshAgent agent;
+    private Animator animator;
     private int currentPatrolIndex;
     private bool isWaiting;
+    //private int slumptal = Random.Range(1, 11);
+    private int randomNum;
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        animator = transform.GetChild(0).GetComponent<Animator>();
         
     }
     private void Start()
@@ -38,6 +43,7 @@ public class EnemyController : MonoBehaviour
 
     private IEnumerator WaitAtPatrolPoint()
     {
+        
         isWaiting = true;
         agent.isStopped = true;
 
@@ -45,6 +51,19 @@ public class EnemyController : MonoBehaviour
         agent.isStopped = false;
         GoToNextPatrolPoint();
         isWaiting = false;
+        if(Random.Range(1, 11) == 10)
+        {
+            if (!isPlaying)
+            {
+                animator.Play("Scooba", 0, 0f);
+                isPlaying = true;
+            }
+        }
+        else
+        {
+            if(!isPlaying)
+            animator.Play("OskisAnimation", 0, 0f);
+        }
     }
     private void GoToNextPatrolPoint()
     {
@@ -52,6 +71,6 @@ public class EnemyController : MonoBehaviour
 
         agent.SetDestination(patrolPoints[currentPatrolIndex].position);
         currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;
-
+        animator.Play("Walking", 0, 0f);
     }
 }
