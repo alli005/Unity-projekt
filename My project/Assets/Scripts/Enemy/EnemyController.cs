@@ -7,7 +7,7 @@ public class EnemyController : MonoBehaviour
     [Header("References")]
     [SerializeField] private Transform[] patrolPoints;
     [Header("Settings")]
-    [SerializeField] private float patrolWaitTime = 2f;
+    [SerializeField] private float patrolWaitTime = 8.5f;
     [SerializeField] private float stopAtDistance = 0.5f;
 
     private bool isPlaying;
@@ -43,7 +43,7 @@ public class EnemyController : MonoBehaviour
 
     private IEnumerator WaitAtPatrolPoint()
     {
-        
+        animator.SetBool("walking", false);
         isWaiting = true;
         agent.isStopped = true;
 
@@ -51,26 +51,20 @@ public class EnemyController : MonoBehaviour
         agent.isStopped = false;
         GoToNextPatrolPoint();
         isWaiting = false;
-        if(Random.Range(1, 11) == 10)
+        if(Random.Range(1, 3) == 2)
         {
-            if (!isPlaying)
-            {
-                animator.Play("Scooba", 0, 0f);
-                isPlaying = true;
-            }
-        }
-        else
-        {
-            if(!isPlaying)
-            animator.Play("OskisAnimation", 0, 0f);
+            animator.SetBool("scooba", true);
         }
     }
     private void GoToNextPatrolPoint()
     {
+
         if(patrolPoints.Length == 0) return;
 
         agent.SetDestination(patrolPoints[currentPatrolIndex].position);
         currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;
-        animator.Play("Walking", 0, 0f);
+        animator.SetBool("scooba", false);
+        animator.SetBool("walking", true);
+
     }
 }
