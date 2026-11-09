@@ -1,22 +1,38 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UIElements;
 
 public class EnemyController : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Transform[] patrolPoints;
+    [SerializeField] private Transform player;
     [Header("Settings")]
     [SerializeField] private float patrolWaitTime = 8.5f;
     [SerializeField] private float stopAtDistance = 0.5f;
+    [SerializeField] private float detectionRange = 5f;
+    [SerializeField] private float viewAngle = 90f;
+    [SerializeField] private float loserPlayerTime = 5f;
+    [SerializeField] private float attackRange = 1.2f;
+    
+
+    private enum EnemyState
+    {
+        Patrolling,
+        Following
+    }
 
     private bool isPlaying;
     private NavMeshAgent agent;
     private Animator animator;
+    private EnemyState eState = EnemyState.Patrolling;
     private int currentPatrolIndex;
     private bool isWaiting;
-    //private int slumptal = Random.Range(1, 11);
-    private int randomNum;
+    private float timeSinceLostPlayer;
+    private bool isAttacking;
+
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -30,7 +46,60 @@ public class EnemyController : MonoBehaviour
 
     private void Update()
     {
-        Patrol();
+        var distanceToPlayer = Vector3.Distance(player.position, transform.position);
+
+        switch (eState)
+        {
+            case EnemyState.Patrolling: 
+                Patrol(); 
+                if(distanceToPlayer <= detectionRange && CanSeePlayer())
+                {
+                    eState = EnemyState.Following;
+                }
+                break;
+
+            case EnemyState.Following: 
+                FollowPlayer();
+                if (!CanSeePlayer())
+                {
+                    timeSinceLostPlayer += Time.deltaTime;
+                    if(timeSinceLostPlayer >= loserPlayerTime)
+                    {
+                        eState = EnemyState.Patrolling;
+                        GoToClosestPatrolPoint();
+                    }
+                }
+                else
+                {
+                    timeSinceLostPlayer = 0f;
+                }
+                break;
+        }
+        
+    }
+    private void FollowPlayer()
+    {
+        agent.SetDestination(player.position);
+    }
+    private void StartAttacking()
+    {
+        agent.isStopped = true;
+        isAttacking = true;
+        //animator. attackanimation
+    }
+    private void Attack()
+    {
+        agent.isStopped = true;
+        var direction = (player.position - transform.position).normalized;
+        direction.y = 0f;
+        if(direction != Vector3.zero)
+        {
+            transform.rotation = Quaternion.LookRotation(direction);
+        }
+    }
+    private void OnBiteAnimationEnd()
+    {
+        isAttacking = false;
     }
     private void Patrol()
     {
@@ -56,6 +125,25 @@ public class EnemyController : MonoBehaviour
             animator.SetBool("scooba", true);
         }
     }
+    private void GoToClosestPatrolPoint()
+    {
+        if(patrolPoints.Length == 0) return;
+        var closestIndex = 0;
+        var closestDistance = float.MaxValue;
+
+        for(var i = 0; i < patrolPoints.Length; i++)
+        {
+            var distance = Vector3.Distance(transform.position, patrolPoints[i].position);
+            if(distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestIndex = i;
+            }
+        }
+
+        currentPatrolIndex = closestIndex;
+        agent.SetDestination(patrolPoints[currentPatrolIndex].position);
+    }
     private void GoToNextPatrolPoint()
     {
 
@@ -67,4 +155,24 @@ public class EnemyController : MonoBehaviour
         animator.SetBool("walking", true);
 
     }
+    private bool CanSeePlayer()
+    {
+        return IsFacingPlayer() && HasClearPathToPlayer();
+    }
+    private bool IsFacingPlayer()
+    {
+        var dirToPlayer = (player.position - transform.position).normalized;
+        var angle = Vector3.Angle(transform.forward, dirToPlayer);
+        return angle <= viewAngle / 2;
+    }
+    private bool HasClearPathToPlayer()
+    {
+        var dirToPlayer = player.position - transform.position;
+        if(Physics.Raycast(transform.position, dirToPlayer.normalized, out RaycastHit hit, dirToPlayer.magnitude))
+        {
+            return hit.transform == player;
+        }
+        return true;
+    }
 }
+
