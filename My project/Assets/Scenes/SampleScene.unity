@@ -5423,7 +5423,7 @@ Transform:
   m_GameObject: {fileID: 969761878}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -8, y: 2.3000236, z: 0}
+  m_LocalPosition: {x: -14.25, y: 2.3000236, z: 0.0000009536743}
   m_LocalScale: {x: -16, y: 4.999848, z: 0.125}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10324,6 +10324,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpecialMazeBoss
       objectReference: {fileID: 0}
+    - target: {fileID: 4780186007564491501, guid: c70578758d3c45046958502e89bdd681, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 930025920}
     - target: {fileID: 8980668941867262187, guid: c70578758d3c45046958502e89bdd681, type: 3}
       propertyPath: m_LocalPosition.x
       value: -19.291603
