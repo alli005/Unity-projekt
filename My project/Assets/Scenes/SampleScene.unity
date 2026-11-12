@@ -969,7 +969,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 277361717}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: CameraPos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4694,7 +4694,7 @@ GameObject:
   - component: {fileID: 899767958}
   - component: {fileID: 899767957}
   - component: {fileID: 899767956}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: PlayerModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4909,7 +4909,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 902763366}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: DropPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5052,7 +5052,7 @@ GameObject:
   - component: {fileID: 930025921}
   - component: {fileID: 930025922}
   - component: {fileID: 930025923}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -7007,6 +7007,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1429400709}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1433342269 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8912760398916973079, guid: c70578758d3c45046958502e89bdd681, type: 3}
+  m_PrefabInstance: {fileID: 5501462665577691325}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1471184711
 GameObject:
   m_ObjectHideFlags: 0
@@ -8467,7 +8472,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1763127669}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Orientation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10320,6 +10325,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.7
       objectReference: {fileID: 0}
+    - target: {fileID: 1818454157601445891, guid: c70578758d3c45046958502e89bdd681, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 375f447f42299a7b1bdbefa6a9de1f31, type: 2}
     - target: {fileID: 4098497358395160256, guid: c70578758d3c45046958502e89bdd681, type: 3}
       propertyPath: m_Name
       value: SpecialMazeBoss
@@ -10328,6 +10337,22 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 930025920}
+    - target: {fileID: 4780186007564491501, guid: c70578758d3c45046958502e89bdd681, type: 3}
+      propertyPath: shootPos
+      value: 
+      objectReference: {fileID: 1433342269}
+    - target: {fileID: 4780186007564491501, guid: c70578758d3c45046958502e89bdd681, type: 3}
+      propertyPath: bulletModel
+      value: 
+      objectReference: {fileID: 8307307707472032915, guid: fb3546ad06b425f6d8315dfa117925a3, type: 3}
+    - target: {fileID: 7034107974069434237, guid: c70578758d3c45046958502e89bdd681, type: 3}
+      propertyPath: m_Name
+      value: ShootPart2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8912760398916973079, guid: c70578758d3c45046958502e89bdd681, type: 3}
+      propertyPath: m_Name
+      value: ShootPart11
+      objectReference: {fileID: 0}
     - target: {fileID: 8980668941867262187, guid: c70578758d3c45046958502e89bdd681, type: 3}
       propertyPath: m_LocalPosition.x
       value: -19.291603

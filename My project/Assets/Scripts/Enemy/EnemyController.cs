@@ -16,6 +16,9 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private float viewAngle = 90f;
     [SerializeField] private float loserPlayerTime = 5f;
     [SerializeField] private float attackRange = 1.2f;
+    [SerializeField] private GameObject bulletModel;
+    private Rigidbody bulletRb;
+    [SerializeField] private GameObject shootPos;
     
 
     private enum EnemyState
@@ -37,7 +40,6 @@ public class EnemyController : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         animator = transform.GetChild(0).GetComponent<Animator>();
-        
     }
     private void Start()
     {
@@ -77,9 +79,22 @@ public class EnemyController : MonoBehaviour
         }
         
     }
+    private void ShootPlayer()
+    {
+        var dir = player.position - shootPos.transform.position;
+        //print($"worldpos:{transform.position}    playerpos:{player.transform.position}      dir:{dir}");
+        dir.Normalize();
+        GameObject bullet = Instantiate(bulletModel, transform.Find("ShootPart1"));
+        bullet.transform.position = shootPos.transform.position;
+        bullet.GetComponent<Bullethandler>().SetDirection(dir);
+    }
     private void FollowPlayer()
     {
         agent.SetDestination(player.position);
+        if (CanSeePlayer())
+        {
+            ShootPlayer();
+        }
     }
     private void StartAttacking()
     {
