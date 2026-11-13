@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Bullethandler : MonoBehaviour
@@ -5,6 +6,7 @@ public class Bullethandler : MonoBehaviour
     [SerializeField] private float duration = 10f;
     [SerializeField] private float speed = 20;
     [SerializeField] private int damage = 10;
+    private HealthHandler healthHandler;
     private void Start()
     {
         Destroy(gameObject, duration);
@@ -16,4 +18,15 @@ public class Bullethandler : MonoBehaviour
         Rigidbody rb = GetComponent<Rigidbody>();
         rb.linearVelocity = direction * speed;
     }
+    private void OnCollisionEnter(Collision collision)
+    {
+        if(collision.transform.tag == "Player")
+        {
+            var healthHandler = collision.collider.GetComponent<HealthHandler>();
+            healthHandler.TakeDamage(damage);
+            Destroy(gameObject);
+
+        }
+    }
+
 }

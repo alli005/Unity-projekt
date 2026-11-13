@@ -2,6 +2,7 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem.iOS;
 using UnityEngine.UIElements;
 
 public class EnemyController : MonoBehaviour
@@ -15,7 +16,7 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private float detectionRange = 5f;
     [SerializeField] private float viewAngle = 90f;
     [SerializeField] private float loserPlayerTime = 5f;
-    [SerializeField] private float attackRange = 1.2f;
+    [SerializeField] private float slapTime = 3f;
     [SerializeField] private GameObject bulletModel;
     private Rigidbody bulletRb;
     [SerializeField] private GameObject shootPos;
@@ -24,7 +25,8 @@ public class EnemyController : MonoBehaviour
     private enum EnemyState
     {
         Patrolling,
-        Following
+        Following,
+        Attacking
     }
 
     private bool isPlaying;
@@ -35,11 +37,14 @@ public class EnemyController : MonoBehaviour
     private bool isWaiting;
     private float timeSinceLostPlayer;
     private bool isAttacking;
+    private bool slapCooldown = false;
+    private HealthHandler healthHandler;
 
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
         animator = transform.GetChild(0).GetComponent<Animator>();
+        healthHandler = player.GetComponent<HealthHandler>();
     }
     private void Start()
     {
@@ -76,20 +81,51 @@ public class EnemyController : MonoBehaviour
                     timeSinceLostPlayer = 0f;
                 }
                 break;
+            case EnemyState.Attacking:
+                SlapPlayer();
+                break;
+        }
+        float playerDistance = Vector3.Distance(player.position, transform.position);
+        if(playerDistance <= 4)
+        {
+            SlapPlayer();
         }
         
     }
     private void ShootPlayer()
     {
-        var dir = player.position - shootPos.transform.position;
+        var dir = player.position + new Vector3(0,0.5f,0) - shootPos.transform.position;
         //print($"worldpos:{transform.position}    playerpos:{player.transform.position}      dir:{dir}");
         dir.Normalize();
         GameObject bullet = Instantiate(bulletModel, transform.Find("ShootPart1"));
         bullet.transform.position = shootPos.transform.position;
         bullet.GetComponent<Bullethandler>().SetDirection(dir);
     }
+    private void SlapPlayer()
+    {
+        print("Player Slaped");
+        if (!slapCooldown)
+        {
+            animator.SetBool("walking", false);
+            animator.SetBool("hit", true);
+            slapCooldown = true;
+            animator.Play("SlapAnimation", 0, 0f);
+            healthHandler.TakeDamage(25);
+            StartCoroutine(SlapCooldown());
+        }
+        eState = EnemyState.Following;
+    
+    
+    }
+    private IEnumerator SlapCooldown()
+    {
+        yield return new WaitForSeconds(slapTime);
+        slapCooldown = false;
+    }
     private void FollowPlayer()
     {
+        animator.SetBool("hit", false);
+        animator.SetBool("walking", true);
         agent.SetDestination(player.position);
         if (CanSeePlayer())
         {

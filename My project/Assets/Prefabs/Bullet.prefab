@@ -273,6 +273,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04673649788010cf69d848baaa824ba3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  duration: 10
-  speed: 5
+  duration: 6
+  speed: 30
   damage: 10
+  player: {fileID: 0}
