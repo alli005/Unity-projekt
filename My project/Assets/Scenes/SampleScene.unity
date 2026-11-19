@@ -7112,6 +7112,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ItemModel: {fileID: 332640662}
+  shootPart: {fileID: 453449012}
 --- !u!1 &1523613403 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 42a6df8641cd7a04eba3c162e1bfcb22, type: 3}
@@ -8960,6 +8961,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ItemModel: {fileID: 1571052067}
+  shootPart: {fileID: 0}
 --- !u!54 &1909826728
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -10023,6 +10025,10 @@ PrefabInstance:
     - target: {fileID: 7034107974069434237, guid: c70578758d3c45046958502e89bdd681, type: 3}
       propertyPath: m_Name
       value: ShootPart2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8661354821264705298, guid: c70578758d3c45046958502e89bdd681, type: 3}
+      propertyPath: m_Speed
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8912760398916973079, guid: c70578758d3c45046958502e89bdd681, type: 3}
       propertyPath: m_Name
