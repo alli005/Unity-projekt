@@ -669,7 +669,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 489cdb3b84e2584748078bd765f8bd5f, type: 2}
+  - {fileID: 2100000, guid: 375f447f42299a7b1bdbefa6a9de1f31, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2081,7 +2081,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 9.952213, y: 0.125, z: 9.540207}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.7, y: 0.8, z: 0.7}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 421985533652428032}
@@ -2097,7 +2097,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 1
-  m_Speed: 3.5
+  m_Speed: 5
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -2129,8 +2129,15 @@ MonoBehaviour:
   - {fileID: 4389383153127259965}
   - {fileID: 2999827392936363776}
   - {fileID: 7608355707102288602}
+  player: {fileID: 0}
   patrolWaitTime: 2
   stopAtDistance: 0.5
+  detectionRange: 5
+  viewAngle: 90
+  loserPlayerTime: 5
+  slapTime: 3
+  bulletModel: {fileID: 8307307707472032915, guid: fb3546ad06b425f6d8315dfa117925a3, type: 3}
+  shootPos: {fileID: 8912760398916973079}
 --- !u!1 &1537694036651444963
 GameObject:
   m_ObjectHideFlags: 0
@@ -3144,7 +3151,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2266078270976306886}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -3199,7 +3206,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -4178,7 +4185,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3332263647870216218}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -4233,7 +4240,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -7808,7 +7815,7 @@ GameObject:
   - component: {fileID: 196027585630664083}
   - component: {fileID: 2217809874935122866}
   m_Layer: 0
-  m_Name: Cylinder (1)
+  m_Name: ShootPart2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8141,7 +8148,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.23333333
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 7ba61050eeb8d1f18a5e5d354bdb165c, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 111971931eb079144982469db94e9f8a, type: 2}
   m_BuildHeightMesh: 0
 --- !u!1 &7229141625162849067
 GameObject:
@@ -9788,7 +9795,7 @@ GameObject:
   - component: {fileID: 7047571120097512281}
   - component: {fileID: 5699716051498362953}
   m_Layer: 0
-  m_Name: Cylinder
+  m_Name: ShootPart11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -54,6 +54,7 @@ public class GrogmanControler : MonoBehaviour
         print(roomGeneration.roomList[roomGeneration.currentRoomIndex-2]);
         gameObject.transform.position = roomGeneration.roomList[roomGeneration.currentRoomIndex-2].transform.position;
         yield return new WaitForSeconds(5f);
+        agent.enabled = true;
         eState = EnemyState.Rushing;
         agent.SetDestination(roomGeneration.roomList[roomGeneration.currentRoomIndex+2].transform.position);
 
