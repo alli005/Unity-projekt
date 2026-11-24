@@ -10,6 +10,7 @@ TagManager:
   - CrossHair
   - Lock
   - Button
+  - Connector
   layers:
   - Default
   - TransparentFX

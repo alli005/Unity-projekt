@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -11,6 +12,7 @@ public class GrogmanControler : MonoBehaviour
     private RoomGeneration roomGeneration;
     private Vector3 grogPos;
     private float timeSinceLostPlayer;
+    private Vector3 destinationPos;
     [SerializeField] private float detectionRange = 5f;
      private enum EnemyState
     {
@@ -26,10 +28,19 @@ public class GrogmanControler : MonoBehaviour
     }
 
     // Update is called once per frame
+    private void OnTriggerEnter(Collider other)
+    {
+        if(other.tag == "Connector")
+        {
+            print("Collided with trigger");
+            MoveToNextRoom();
+        }
+    }
     void Update()
     {
         var distanceToPlayer = Vector3.Distance(player.position, transform.position);
 
+        
         switch (eState)
         {
             case EnemyState.Rushing: 
@@ -38,6 +49,12 @@ public class GrogmanControler : MonoBehaviour
                 {
                     eState = EnemyState.Following;
                 }
+                // if(!agent.pathPending && agent.remainingDistance <= 1f)
+                // {
+                //     agent.enabled = false;
+                //     transform.position = new Vector3(0f, 0f, 0f);
+                //     eState = EnemyState.Waiting;
+                // }
                 break;
 
             case EnemyState.Following: 
@@ -56,7 +73,8 @@ public class GrogmanControler : MonoBehaviour
         yield return new WaitForSeconds(5f);
         agent.enabled = true;
         eState = EnemyState.Rushing;
-        agent.SetDestination(roomGeneration.roomList[roomGeneration.currentRoomIndex+2].transform.position);
+        destinationPos = roomGeneration.roomList[roomGeneration.currentRoomIndex+2].transform.position;
+        agent.SetDestination(destinationPos);
 
     }
     private bool CanSeePlayer()
@@ -71,5 +89,12 @@ public class GrogmanControler : MonoBehaviour
             return hit.transform == player;
         }
         return true;
+    }
+    private void MoveToNextRoom()
+    {
+        agent.enabled = false;
+        transform.position = transform.position + Vector3.forward * 4;
+        agent.enabled = true;
+        agent.SetDestination(destinationPos);
     }
 }
