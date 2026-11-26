@@ -24,8 +24,7 @@ public class RoomGeneration : MonoBehaviour
     public List<Room> roomList = new List<Room>();
 
     public int currentRoomIndex = 0;
-    [SerializeField] private GameObject grogMan;
-    private GrogmanControler grogmanControler;
+
 
     private class RoomConnection
     {
@@ -64,17 +63,11 @@ public class RoomGeneration : MonoBehaviour
 
     Debug.Log("Room generation finished. Total rooms: " + roomList.Count);
 
-    grogmanControler = grogMan.GetComponent<GrogmanControler>();
 }
     private bool hasRan = false;
     private void Update()
     {
         CheckRoomTransitions();
-        if(currentRoomIndex == 3 && !hasRan)
-        {
-            grogmanControler.StartCoroutine(grogmanControler.StartRush());
-            hasRan = true;
-        }
     }
 
     private void GenerateRooms()
@@ -224,5 +217,10 @@ public class RoomGeneration : MonoBehaviour
                 roomList[i].gameObject.SetActive(shouldBeActive);
             }
         }
+    }
+
+    public void UpdateRoomindex(int index)
+    {
+        currentRoomIndex = index;
     }
 }

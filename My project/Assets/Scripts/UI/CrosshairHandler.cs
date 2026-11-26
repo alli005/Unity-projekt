@@ -29,7 +29,7 @@ public class CrosshairHandler : MonoBehaviour
     }
     void FixedUpdate()
     {
-        print($"HealthHandler:{healthHandler}");
+        //print($"HealthHandler:{healthHandler}");
         DisplayHealth(healthHandler.PlayerHealth);
     }
     public void DisplayText(string HitText)

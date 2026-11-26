@@ -30,9 +30,9 @@ public class GrogmanControler : MonoBehaviour
     // Update is called once per frame
     private void OnTriggerEnter(Collider other)
     {
+        print("Collided with trigger");
         if(other.tag == "Connector")
         {
-            print("Collided with trigger");
             MoveToNextRoom();
         }
     }
@@ -93,7 +93,7 @@ public class GrogmanControler : MonoBehaviour
     private void MoveToNextRoom()
     {
         agent.enabled = false;
-        transform.position = transform.position + Vector3.forward * 4;
+        transform.position = transform.position + transform.forward * 4;
         agent.enabled = true;
         agent.SetDestination(destinationPos);
     }

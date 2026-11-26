@@ -4,7 +4,7 @@ using UnityEngine;
 public class Bullethandler : MonoBehaviour
 {
     [SerializeField] private float duration = 10f;
-    [SerializeField] private float speed = 20;
+    [SerializeField] private float speed = 20f;
     [SerializeField] private int damage = 10;
     private HealthHandler healthHandler;
     private void Start()
