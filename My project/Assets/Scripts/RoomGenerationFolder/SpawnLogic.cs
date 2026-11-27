@@ -38,7 +38,7 @@ public class SpawnLogic : MonoBehaviour
         {
             return;
         }
-        else if(roomNum == roomGeneration.specialRoomInterval || roomNum == roomGeneration.specialRoomInterval*2 || roomNum == roomGeneration.specialRoomInterval*3 || roomNum == roomGeneration.specialRoomInterval * 4)
+        else if(roomNum == roomGeneration.specialRoomInterval || roomNum % roomGeneration.specialRoomInterval == 0 )
         {
             return;
         }
@@ -49,11 +49,7 @@ public class SpawnLogic : MonoBehaviour
                 print("Spawning Grogman");
                 SpawnEntity(roomNum);
             } 
-            
-            //Ta fram ett random tal, gör det ungefär 10% chans att öka. Gör så att chansen byggs upp efter varje rum, så nästa blir 20% nästa 30 osv. kolla också så att det skiljer sig minst 1-2 rum innan den spawnar något nytt igen.
         }
-        
-        
     }
     private void SpawnEntity(int roomNum)
     {
