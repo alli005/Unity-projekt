@@ -97,4 +97,8 @@ public class GrogmanControler : MonoBehaviour
         agent.enabled = true;
         agent.SetDestination(destinationPos);
     }
+    public void Spawn()
+    {
+        StartCoroutine(StartRush());
+    }
 }

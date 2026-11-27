@@ -11,6 +11,7 @@ TagManager:
   - Lock
   - Button
   - Connector
+  - Crosshair
   layers:
   - Default
   - TransparentFX

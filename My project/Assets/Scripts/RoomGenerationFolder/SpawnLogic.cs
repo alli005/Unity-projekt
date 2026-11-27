@@ -1,4 +1,4 @@
-using System;
+
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -10,10 +10,12 @@ public class SpawnLogic : MonoBehaviour
     private int oldRoomNum = 0;
     private GrogmanControler grogmanControler;
     private int lastSpawnIndex;
+    private float spawnChance = 0;
     private enum Entities{
         Grogman
     }
     private Entities entity;
+    
     void Start()
     {
         roomGeneration = GameObject.Find("RoomGeneration").GetComponent<RoomGeneration>();
@@ -30,6 +32,7 @@ public class SpawnLogic : MonoBehaviour
 
     private void SpawnCalculator(int roomNum)
     {
+        spawnChance++;
         print("Calculating Spawning");
         if(roomNum <= 3)
         {
@@ -41,6 +44,12 @@ public class SpawnLogic : MonoBehaviour
         }
         else
         {
+            if(Random.Range(1, 11) < spawnChance)
+            {
+                print("Spawning Grogman");
+                SpawnEntity(roomNum);
+            } 
+            
             //Ta fram ett random tal, gör det ungefär 10% chans att öka. Gör så att chansen byggs upp efter varje rum, så nästa blir 20% nästa 30 osv. kolla också så att det skiljer sig minst 1-2 rum innan den spawnar något nytt igen.
         }
         
@@ -49,6 +58,12 @@ public class SpawnLogic : MonoBehaviour
     private void SpawnEntity(int roomNum)
     {
         lastSpawnIndex = roomNum;
+        entity = (Entities)Random.Range(0, System.Enum.GetValues(typeof(Entities)).Length);
+        if(entity == Entities.Grogman)
+        {
+            grogmanControler.Spawn();
+        }
+        spawnChance = 0;
     }
     //grogmanControler.StartCoroutine(grogmanControler.StartRush());
 }

@@ -14,16 +14,17 @@ public class Interact : MonoBehaviour
     public KeyCode pickUpKey = KeyCode.E;
     public KeyCode doorInteract = KeyCode.F;
     public KeyCode dropKey = KeyCode.G;
-    public CrosshairHandler crossHair;
+    private CrosshairHandler crossHair;
     public int maxDistance = 10;
     public GameObject itemInBackpack;
     private bool hasKey = false;
+    public GameObject crossHairobject;
 
     void Start()
     {
         groundedItems = GameObject.Find("GroundedItems");
         interactions = GameObject.Find("Interactions");
-        //crossHair = GameObject.FindGameObjectWithTag("Crosshair").GetComponent<CrosshairHandler>();
+        crossHair = crossHairobject.transform.GetChild(1).transform.GetComponent<CrosshairHandler>();
     }
     void Update()
     {

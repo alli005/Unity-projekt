@@ -34,7 +34,7 @@ public class RoomGeneration : MonoBehaviour
     }
 
     private List<RoomConnection> roomConnections =
-        new List<RoomConnection>();
+    new List<RoomConnection>();
 
     private void Start()
 {
