@@ -13,6 +13,7 @@ public class GrogmanControler : MonoBehaviour
     private Vector3 grogPos;
     private float timeSinceLostPlayer;
     private Vector3 destinationPos;
+    private AudioSource audioSource;
     [SerializeField] private float detectionRange = 5f;
      private enum EnemyState
     {
@@ -25,6 +26,7 @@ public class GrogmanControler : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         roomGeneration = GameObject.Find("RoomGeneration").GetComponent<RoomGeneration>();
+        audioSource = transform.GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -70,6 +72,7 @@ public class GrogmanControler : MonoBehaviour
     {
         print(roomGeneration.roomList[roomGeneration.currentRoomIndex-2]);
         gameObject.transform.position = roomGeneration.roomList[roomGeneration.currentRoomIndex-2].transform.position;
+        audioSource.Play();
         yield return new WaitForSeconds(5f);
         agent.enabled = true;
         eState = EnemyState.Rushing;
@@ -93,7 +96,7 @@ public class GrogmanControler : MonoBehaviour
     private void MoveToNextRoom()
     {
         agent.enabled = false;
-        transform.position = transform.position + transform.forward * 4;
+        transform.position = transform.position + transform.forward * 2;
         agent.enabled = true;
         agent.SetDestination(destinationPos);
     }

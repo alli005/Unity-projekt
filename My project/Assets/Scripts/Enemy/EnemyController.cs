@@ -45,6 +45,7 @@ public class EnemyController : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         animator = transform.GetChild(0).GetComponent<Animator>();
         healthHandler = player.GetComponent<HealthHandler>();
+        player = GameObject.Find("Player").transform;
     }
     private void Start()
     {
