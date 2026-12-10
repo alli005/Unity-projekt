@@ -47,7 +47,7 @@ public class Interact : MonoBehaviour
                     hit.transform.parent.transform.GetComponent<DoorHandler>().DoorInteract(hasKey);
                 }
             }
-            else if (hit.transform.IsChildOf(groundedItems.transform) && hit.transform.tag == "Item")
+            else if (hit.transform.tag == "Item")
             {
                 text = hit.transform.name;
                 if (Input.GetKeyDown(pickUpKey))
