@@ -964,7 +964,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac0754cc7f9c72c988adbe7042bdff17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  forcedItem: {fileID: 0}
+  forcedItem: {fileID: 1488671839539456724, guid: dc83ec7bb90393647a1228b8f3c023b5, type: 3}
   spawnableItems: {fileID: 0}
 --- !u!1 &1027590995836905384
 GameObject:
