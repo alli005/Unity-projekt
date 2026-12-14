@@ -66,6 +66,14 @@ public class Interact : MonoBehaviour
                     hit.transform.GetComponent<ButtonHandler>().ButtonPressed();
                 }
             }
+            else if (hit.transform.name == "Drawer")
+            {
+                text = "Drawer " + doorInteract.ToString();
+                if (Input.GetKeyDown(doorInteract))
+                {
+                    hit.transform.parent.transform.parent.transform.GetComponent<DrawerHandler>().Drawer();
+                }
+            }
             crossHair.DisplayText(text);
            // print( "Object name: " + hit.transform.name + "Object tag: " + hit.transform.tag);
         }

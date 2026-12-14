@@ -12,6 +12,7 @@ TagManager:
   - Button
   - Connector
   - Crosshair
+  - Drawer
   layers:
   - Default
   - TransparentFX
