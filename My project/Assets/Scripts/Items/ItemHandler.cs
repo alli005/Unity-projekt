@@ -7,8 +7,12 @@ public class ItemHandler : MonoBehaviour
     public GameObject ItemModel;
     private bool isInBackpack = false;
     private CrosshairHandler crosshair;
+    protected Transform player;
+    protected Interact interact;
 void Awake()
 {
+    player = GameObject.Find("Player").transform;
+    interact = player.GetComponent<Interact>();
     GameObject crosshairObject = GameObject.Find("ObjectName");
 
     if (crosshairObject != null)

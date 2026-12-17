@@ -42,7 +42,7 @@ public class GrogmanControler : MonoBehaviour
     {
         var distanceToPlayer = Vector3.Distance(player.position, transform.position);
 
-        
+        Debug.DrawLine(transform.position, agent.pathEndPosition);
         switch (eState)
         {
             case EnemyState.Rushing: 
@@ -51,16 +51,22 @@ public class GrogmanControler : MonoBehaviour
                 {
                     eState = EnemyState.Following;
                 }
-                // if(!agent.pathPending && agent.remainingDistance <= 1f)
-                // {
-                //     agent.enabled = false;
-                //     transform.position = new Vector3(0f, 0f, 0f);
-                //     eState = EnemyState.Waiting;
-                // }
+                if(!agent.pathPending && agent.remainingDistance <= 1f)
+                {
+                    print("Despawning");
+                    print($"PendingPath:{agent.pathPending}   Distance to Player:{distanceToPlayer}");
+                    agent.enabled = false;
+                    transform.position = new Vector3(0f, 0f, 0f);
+                    eState = EnemyState.Waiting;
+                }
                 break;
 
             case EnemyState.Following: 
                 FollowPlayer();
+                if(distanceToPlayer <= 5)
+                {
+                    AttackPlayer();
+                }
                 break;
                 
         }
@@ -72,13 +78,14 @@ public class GrogmanControler : MonoBehaviour
     {
         print(roomGeneration.roomList[roomGeneration.currentRoomIndex-2]);
         gameObject.transform.position = roomGeneration.roomList[roomGeneration.currentRoomIndex-2].transform.position;
+        print("StartRush waiting...");
         audioSource.Play();
         yield return new WaitForSeconds(5f);
+        print("StartRush");
         agent.enabled = true;
         eState = EnemyState.Rushing;
         destinationPos = roomGeneration.roomList[roomGeneration.currentRoomIndex+2].transform.position;
         agent.SetDestination(destinationPos);
-
     }
     private bool CanSeePlayer()
     {
@@ -99,9 +106,14 @@ public class GrogmanControler : MonoBehaviour
         transform.position = transform.position + transform.forward * 2;
         agent.enabled = true;
         agent.SetDestination(destinationPos);
+        print("Move to next room...");
     }
     public void Spawn()
     {
         StartCoroutine(StartRush());
+    }
+    private void AttackPlayer()
+    {
+        player.GetComponent<HealthHandler>().TakeDamage(100);
     }
 }
