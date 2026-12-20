@@ -14,7 +14,7 @@ public class GrogmanControler : MonoBehaviour
     private float timeSinceLostPlayer;
     private Vector3 destinationPos;
     private AudioSource audioSource;
-    [SerializeField] private float detectionRange = 5f;
+    [SerializeField] private float detectionRange = 20f;
      private enum EnemyState
     {
         Rushing,
@@ -50,8 +50,11 @@ public class GrogmanControler : MonoBehaviour
                 if(distanceToPlayer <= detectionRange && CanSeePlayer())
                 {
                     eState = EnemyState.Following;
+                    agent.ResetPath();
+                    agent.SetDestination(player.position);
+                    break;
                 }
-                if(!agent.pathPending && agent.remainingDistance <= 1f)
+                if (!agent.pathPending && agent.hasPath && agent.pathStatus == NavMeshPathStatus.PathComplete && agent.remainingDistance <= agent.stoppingDistance + 0.1f)
                 {
                     print("Despawning");
                     print($"PendingPath:{agent.pathPending}   Distance to Player:{distanceToPlayer}");
@@ -93,11 +96,17 @@ public class GrogmanControler : MonoBehaviour
     }
     private bool HasClearPathToPlayer()
     {
-        var dirToPlayer = player.position - transform.position;
-        if(Physics.Raycast(transform.position, dirToPlayer.normalized, out RaycastHit hit, dirToPlayer.magnitude))
+        Vector3 origin = transform.position + Vector3.up * 1.5f;
+        Vector3 target = player.position + Vector3.up * 1f;
+
+        Vector3 dirToPlayer = target - origin;
+
+        if (Physics.Raycast(origin, dirToPlayer.normalized,
+            out RaycastHit hit, dirToPlayer.magnitude))
         {
-            return hit.transform == player;
+            return hit.transform == player || hit.transform.IsChildOf(player);
         }
+
         return true;
     }
     private void MoveToNextRoom()

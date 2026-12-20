@@ -9496,9 +9496,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   roomPrefabs:
+  - {fileID: 2363378588130819357, guid: b3603371349fc83b5bb3ccb0c09aa6a6, type: 3}
+  - {fileID: 4925762581073527330, guid: c91441483ec11a34ba22f1d018cc68a0, type: 3}
+  - {fileID: 3213614819782721963, guid: 8e5dbeabc19bc152e9d760c2b5064d5f, type: 3}
+  - {fileID: 5671435299556005732, guid: 2938fb06086a0f2da8f56b613c4c4fbf, type: 3}
   - {fileID: 1709188838467467577, guid: 9327ffd6865ef0f4ab5aa4a261dba9c1, type: 3}
   specialRoomPrefabs:
   - {fileID: 3741338849149225757, guid: 70a599d1de198593297bd22b20e9cdbb, type: 3}
+  - {fileID: 1401403604514922175, guid: c70578758d3c45046958502e89bdd681, type: 3}
   - {fileID: 1401403604514922175, guid: c70578758d3c45046958502e89bdd681, type: 3}
   totalRooms: 50
   starterRoom: {fileID: 244486836}
@@ -44629,7 +44634,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9180140313858682953, guid: 0e88296d3d94a76719b9f67bebed733f, type: 3}
       propertyPath: m_Speed
-      value: 9
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 9180140313858682953, guid: 0e88296d3d94a76719b9f67bebed733f, type: 3}
       propertyPath: m_Acceleration
