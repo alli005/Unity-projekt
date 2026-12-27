@@ -32,12 +32,16 @@ public class Player : MonoBehaviour
         
 
 
-
         if (Input.GetKeyDown(KeyCode.Escape))
         {
            // ui.SetActive(true);
             Cursor.visible = true;
             Cursor.lockState = CursorLockMode.None;
+        }
+        if (Input.GetMouseButtonDown(0) && Cursor.lockState == CursorLockMode.None)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
         }
     }
 }

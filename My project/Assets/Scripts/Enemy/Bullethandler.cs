@@ -14,7 +14,6 @@ public class Bullethandler : MonoBehaviour
 
     public void SetDirection(Vector3 direction)
     {
-        
         Rigidbody rb = GetComponent<Rigidbody>();
         rb.linearVelocity = direction * speed;
     }
@@ -25,7 +24,6 @@ public class Bullethandler : MonoBehaviour
             var healthHandler = collision.collider.GetComponent<HealthHandler>();
             healthHandler.TakeDamage(damage);
             Destroy(gameObject);
-
         }
     }
 

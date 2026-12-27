@@ -13,6 +13,7 @@ public class CrosshairHandler : MonoBehaviour
     private TMP_Text titleText;
     private TMP_Text descriptionText;
     private TMP_Text healthText;
+    private TMP_Text deathText;
     private Transform groundeditems;
     private HealthHandler healthHandler;
     [SerializeField] private GameObject player;
@@ -25,7 +26,7 @@ public class CrosshairHandler : MonoBehaviour
         healthText = transform.parent.Find("Health").GetComponent<TMP_Text>();
         player = GameObject.Find("Player");
         healthHandler = player.GetComponent<HealthHandler>();
-    
+        deathText = transform.parent.Find("DeathMessage").GetComponent<TMP_Text>();
     }
     void FixedUpdate()
     {
@@ -52,5 +53,9 @@ public class CrosshairHandler : MonoBehaviour
     public void DisplayHealth(int health)
     {
         healthText.text = health.ToString();
+    }
+    public void DisplayDeathText()
+    {
+        deathText.gameObject.SetActive(true);
     }
 }
