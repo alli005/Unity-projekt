@@ -11,6 +11,14 @@ public class PlayerMovement : MonoBehaviour
     public float coyoteTime = 0.15f;
     private float coyoteTimeCounter;
 
+    [Header("Footsteps")]
+    public AudioSource footstepSound;
+    public float walkStepInterval = 0.5f;
+    public float sprintStepInterval = 0.3f;
+    public float crouchStepInterval = 0.7f;
+    public float minimumFootstepSpeed = 0.5f;
+    private float footstepTimer;
+
     public float groundDrag;
     [Header("Jumping")]
     public float jumpForce;
@@ -112,6 +120,8 @@ public class PlayerMovement : MonoBehaviour
         MyInput();
         StateHandler();
         SpeedControl();
+
+        HandleFootsteps();
 
         if(grounded == true)
         {
@@ -222,6 +232,47 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 GetSlopeMoveDirection()
     {
         return Vector3.ProjectOnPlane(movementDirection, slopeHit.normal).normalized;
+    }
+    private void HandleFootsteps()
+    {
+        if (!grounded)
+        {
+            footstepTimer = 0f;
+            return;
+        }
+
+
+        Vector3 flatVelocity = new Vector3(
+            rb.linearVelocity.x,
+            0f,
+            rb.linearVelocity.z
+        );
+
+
+        if (flatVelocity.magnitude < minimumFootstepSpeed)
+        {
+            footstepTimer = 0f;
+            return;
+        }
+
+        float stepInterval = walkStepInterval;
+
+        if (state == MovementState.sprinting)
+        {
+            stepInterval = sprintStepInterval;
+        }
+        else if (state == MovementState.crouching)
+        {
+            stepInterval = crouchStepInterval;
+        }
+
+        footstepTimer += Time.deltaTime;
+
+        if (footstepTimer >= stepInterval)
+        {
+            footstepSound.Play();
+            footstepTimer = 0f;
+        }
     }
 }
 

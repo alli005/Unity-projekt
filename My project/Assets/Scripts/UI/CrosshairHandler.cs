@@ -54,8 +54,9 @@ public class CrosshairHandler : MonoBehaviour
     {
         healthText.text = health.ToString();
     }
-    public void DisplayDeathText()
+    public void DisplayDeathText(string killer = " ")
     {
         deathText.gameObject.SetActive(true);
+        deathText.text = "You died to " + killer + ". Rest in Piss";
     }
 }

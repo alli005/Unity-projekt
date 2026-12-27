@@ -16,6 +16,7 @@ public class GrogmanControler : MonoBehaviour
     private AudioSource audioSource;
     private int groogRoomIndex;
     private bool moveCooldown = false;
+    private bool hasPlayedAudio = false;
     [SerializeField] private float detectionRange = 20f;
      private enum EnemyState
     {
@@ -28,7 +29,7 @@ public class GrogmanControler : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         roomGeneration = GameObject.Find("RoomGeneration").GetComponent<RoomGeneration>();
-        audioSource = transform.GetComponent<AudioSource>();
+        audioSource = transform.GetChild(0).transform.GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -77,6 +78,11 @@ public class GrogmanControler : MonoBehaviour
         {
             print("Groogman and player in same room");
             agent.SetDestination(player.position);
+            if(hasPlayedAudio == false)
+            {
+                audioSource.PlayOneShot(audioSource.clip);
+                hasPlayedAudio = true;
+            }
         }
         else
         {
@@ -90,12 +96,14 @@ public class GrogmanControler : MonoBehaviour
         gameObject.transform.position = roomGeneration.roomList[roomGeneration.currentRoomIndex-2].transform.position;
         print("StartRush waiting...");
         audioSource.Play();
+
         yield return new WaitForSeconds(8f);
         print("StartRush");
         agent.enabled = true;
         eState = EnemyState.Rushing;
         destinationPos = roomGeneration.roomList[roomGeneration.currentRoomIndex+2].transform.position;
         agent.SetDestination(destinationPos);
+        StartCoroutine(ForceEndRush());
     }
     private IEnumerator ForceEndRush()
     {
@@ -133,7 +141,7 @@ public class GrogmanControler : MonoBehaviour
     }
     private void AttackPlayer()
     {
-        player.GetComponent<HealthHandler>().TakeDamage(100);
+        player.GetComponent<HealthHandler>().TakeDamage(100, "Grogman");
     }
     private IEnumerator MoveCooldown()
     {

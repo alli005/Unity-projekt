@@ -12,8 +12,8 @@ public class EnemyController : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private float patrolWaitTime = 8.5f;
     [SerializeField] private float stopAtDistance = 0.5f;
-    [SerializeField] private float detectionRange = 5f;
-    [SerializeField] private float viewAngle = 90f;
+    [SerializeField] private float detectionRange = 12f;
+    [SerializeField] private float viewAngle = 120f;
     [SerializeField] private float loserPlayerTime = 5f;
     [SerializeField] private float slapTime = 3f;
     [SerializeField] private GameObject bulletModel;
@@ -38,6 +38,8 @@ public class EnemyController : MonoBehaviour
     private bool isAttacking;
     private bool slapCooldown = false;
     private HealthHandler healthHandler;
+    [SerializeField] private float shootCooldown = 0.3f;
+    private float shootTimer;
 
     private void Awake()
     {
@@ -90,6 +92,10 @@ public class EnemyController : MonoBehaviour
         {
             SlapPlayer();
         }
+        if (shootTimer > 0f)
+        {
+            shootTimer -= Time.deltaTime;
+        }
         
     }
     private void ShootPlayer()
@@ -110,7 +116,7 @@ public class EnemyController : MonoBehaviour
             animator.SetBool("hit", true);
             slapCooldown = true;
             animator.Play("SlapAnimation", 0, 0f);
-            healthHandler.TakeDamage(25);
+            healthHandler.TakeDamage(70, "Oskis");
             StartCoroutine(SlapCooldown());
         }
         eState = EnemyState.Following;
@@ -127,9 +133,10 @@ public class EnemyController : MonoBehaviour
         animator.SetBool("hit", false);
         animator.SetBool("walking", true);
         agent.SetDestination(player.position);
-        if (CanSeePlayer())
+        if (CanSeePlayer() && shootTimer <= 0f)
         {
             ShootPlayer();
+            shootTimer = shootCooldown;
         }
     }
     private void StartAttacking()
@@ -168,10 +175,19 @@ public class EnemyController : MonoBehaviour
         agent.isStopped = true;
 
         yield return new WaitForSeconds(patrolWaitTime);
+
+        isWaiting = false;
+
+        if (eState != EnemyState.Patrolling)
+        {
+            agent.isStopped = false;
+            yield break;
+        }
+
         agent.isStopped = false;
         GoToNextPatrolPoint();
-        isWaiting = false;
-        if(Random.Range(1, 3) == 2)
+
+        if (Random.Range(1, 3) == 2)
         {
             animator.SetBool("scooba", true);
         }
@@ -218,11 +234,18 @@ public class EnemyController : MonoBehaviour
     }
     private bool HasClearPathToPlayer()
     {
-        var dirToPlayer = player.position - transform.position;
-        if(Physics.Raycast(transform.position, dirToPlayer.normalized, out RaycastHit hit, dirToPlayer.magnitude))
+        var direction = player.position - transform.position;
+
+        if (Physics.Raycast(
+            transform.position,
+            direction.normalized,
+            out RaycastHit hit,
+            direction.magnitude))
         {
-            return hit.transform == player;
+            return hit.transform == player ||
+                hit.transform.IsChildOf(player);
         }
+
         return true;
     }
 }

@@ -18,6 +18,7 @@ public class Pills : ItemHandler
                 pillsObject = interact.backpack.transform.GetChild(0);
                 interact.Drop(interact.backpack.transform.GetChild(0));
                 GameObject.Destroy(pillsObject.gameObject);
+                player.GetComponent<HealthHandler>().GetHealth(25);
             }
         }
     }

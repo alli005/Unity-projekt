@@ -33,8 +33,6 @@ public class SpawnLogic : MonoBehaviour
 
     private void SpawnCalculator(int roomNum)
     {
-        if(grogMan.GetComponent<NavMeshAgent>() == false)
-        {
             spawnChance++;
             print("Calculating Spawning");
             if(roomNum <= 3)
@@ -53,11 +51,6 @@ public class SpawnLogic : MonoBehaviour
                     SpawnEntity(roomNum);
                 } 
             }
-        }
-        else
-        {
-            return;
-        }
     }
     private void SpawnEntity(int roomNum)
     {

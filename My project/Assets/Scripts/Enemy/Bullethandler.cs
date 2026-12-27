@@ -5,7 +5,7 @@ public class Bullethandler : MonoBehaviour
 {
     [SerializeField] private float duration = 10f;
     [SerializeField] private float speed = 20f;
-    [SerializeField] private int damage = 10;
+    [SerializeField] private int damage = 25;
     private HealthHandler healthHandler;
     private void Start()
     {
@@ -22,7 +22,7 @@ public class Bullethandler : MonoBehaviour
         if(collision.transform.tag == "Player")
         {
             var healthHandler = collision.collider.GetComponent<HealthHandler>();
-            healthHandler.TakeDamage(damage);
+            healthHandler.TakeDamage(damage, "Oskis laser");
             Destroy(gameObject);
         }
     }
