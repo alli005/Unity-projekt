@@ -14,6 +14,8 @@ public class GrogmanControler : MonoBehaviour
     private float timeSinceLostPlayer;
     private Vector3 destinationPos;
     private AudioSource audioSource;
+    private int groogRoomIndex;
+    private bool moveCooldown = false;
     [SerializeField] private float detectionRange = 20f;
      private enum EnemyState
     {
@@ -47,20 +49,16 @@ public class GrogmanControler : MonoBehaviour
         {
             case EnemyState.Rushing: 
 
-                if(distanceToPlayer <= detectionRange && CanSeePlayer())
+                if(player.GetComponent<Interact>().isHiding == false)
                 {
                     eState = EnemyState.Following;
                     agent.ResetPath();
                     agent.SetDestination(player.position);
                     break;
                 }
-                if (!agent.pathPending && agent.hasPath && agent.pathStatus == NavMeshPathStatus.PathComplete && agent.remainingDistance <= agent.stoppingDistance + 0.1f)
+                else if (!agent.pathPending && agent.hasPath && agent.pathStatus == NavMeshPathStatus.PathComplete && agent.remainingDistance <= agent.stoppingDistance + 0.1f)
                 {
-                    print("Despawning");
-                    print($"PendingPath:{agent.pathPending}   Distance to Player:{distanceToPlayer}");
-                    agent.enabled = false;
-                    transform.position = new Vector3(0f, 0f, 0f);
-                    eState = EnemyState.Waiting;
+                    Despawn();
                 }
                 break;
 
@@ -75,47 +73,59 @@ public class GrogmanControler : MonoBehaviour
         }
     }
     private void FollowPlayer(){
-        agent.SetDestination(player.position);
+        if(groogRoomIndex == roomGeneration.currentRoomIndex)
+        {
+            print("Groogman and player in same room");
+            agent.SetDestination(player.position);
+        }
+        else
+        {
+            agent.SetDestination(roomGeneration.roomList[groogRoomIndex].transform.Find("Connectors").transform.Find("Connector2").transform.position);
+        }
     }
     public IEnumerator StartRush()
     {
+        groogRoomIndex = roomGeneration.currentRoomIndex-2;
         print(roomGeneration.roomList[roomGeneration.currentRoomIndex-2]);
         gameObject.transform.position = roomGeneration.roomList[roomGeneration.currentRoomIndex-2].transform.position;
         print("StartRush waiting...");
         audioSource.Play();
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(8f);
         print("StartRush");
         agent.enabled = true;
         eState = EnemyState.Rushing;
         destinationPos = roomGeneration.roomList[roomGeneration.currentRoomIndex+2].transform.position;
         agent.SetDestination(destinationPos);
     }
-    private bool CanSeePlayer()
+    private IEnumerator ForceEndRush()
     {
-        return HasClearPathToPlayer();
-    }
-    private bool HasClearPathToPlayer()
-    {
-        Vector3 origin = transform.position + Vector3.up * 1.5f;
-        Vector3 target = player.position + Vector3.up * 1f;
-
-        Vector3 dirToPlayer = target - origin;
-
-        if (Physics.Raycast(origin, dirToPlayer.normalized,
-            out RaycastHit hit, dirToPlayer.magnitude))
+        yield return new WaitForSeconds(30f);
+        if(agent.enabled == true)
         {
-            return hit.transform == player || hit.transform.IsChildOf(player);
+            Despawn();
         }
-
-        return true;
     }
+    private void Despawn()
+    {
+        print("Despawning");
+        agent.enabled = false;
+        transform.position = new Vector3(0f, 0f, 0f);
+        eState = EnemyState.Waiting;
+    }
+
     private void MoveToNextRoom()
     {
-        agent.enabled = false;
-        transform.position = transform.position + transform.forward * 2;
-        agent.enabled = true;
-        agent.SetDestination(destinationPos);
-        print("Move to next room...");
+        if(moveCooldown == false)
+        {
+            groogRoomIndex++;
+            agent.enabled = false;
+            transform.position = transform.position + transform.forward * 2;
+            agent.enabled = true;
+            agent.SetDestination(destinationPos);
+            print("Move to next room...");
+            StartCoroutine(MoveCooldown());
+        }
+        else{return;}
     }
     public void Spawn()
     {
@@ -124,5 +134,11 @@ public class GrogmanControler : MonoBehaviour
     private void AttackPlayer()
     {
         player.GetComponent<HealthHandler>().TakeDamage(100);
+    }
+    private IEnumerator MoveCooldown()
+    {
+        moveCooldown = true;
+        yield return new WaitForSeconds(1f);
+        moveCooldown = false;
     }
 }

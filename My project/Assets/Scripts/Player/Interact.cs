@@ -19,6 +19,7 @@ public class Interact : MonoBehaviour
     public GameObject itemInBackpack;
     private bool hasKey = false;
     public GameObject crossHairobject;
+    public bool isHiding = false;
 
     void Start()
     {
@@ -72,6 +73,18 @@ public class Interact : MonoBehaviour
                 if (Input.GetKeyDown(doorInteract))
                 {
                     hit.transform.parent.transform.parent.transform.GetComponent<DrawerHandler>().Drawer();
+                }
+            }
+            else if (hit.transform.name == "HidingLocker")
+            {
+                text = "Hide  " + doorInteract.ToString();
+                if (Input.GetKeyDown(doorInteract) && isHiding == false)
+                {
+                    hit.transform.parent.transform.GetComponent<HidingHandler>().Hide(transform.gameObject);
+                }
+                else if(Input.GetKeyDown(doorInteract) && isHiding == true)
+                {
+                    hit.transform.parent.transform.GetComponent<HidingHandler>().UnHide(transform.gameObject);
                 }
             }
             crossHair.DisplayText(text);

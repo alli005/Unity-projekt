@@ -1,6 +1,7 @@
 
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AI;
 
 
 public class SpawnLogic : MonoBehaviour
@@ -32,23 +33,30 @@ public class SpawnLogic : MonoBehaviour
 
     private void SpawnCalculator(int roomNum)
     {
-        spawnChance++;
-        print("Calculating Spawning");
-        if(roomNum <= 3)
+        if(grogMan.GetComponent<NavMeshAgent>() == false)
         {
-            return;
-        }
-        else if(roomNum == roomGeneration.specialRoomInterval || roomNum % roomGeneration.specialRoomInterval == 0 )
-        {
-            return;
+            spawnChance++;
+            print("Calculating Spawning");
+            if(roomNum <= 3)
+            {
+                return;
+            }
+            else if(roomNum == roomGeneration.specialRoomInterval || roomNum % roomGeneration.specialRoomInterval == 0 )
+            {
+                return;
+            }
+            else
+            {
+                if(Random.Range(1, 11) < spawnChance)
+                {
+                    print("Spawning Grogman");
+                    SpawnEntity(roomNum);
+                } 
+            }
         }
         else
         {
-            if(Random.Range(1, 11) < spawnChance)
-            {
-                print("Spawning Grogman");
-                SpawnEntity(roomNum);
-            } 
+            return;
         }
     }
     private void SpawnEntity(int roomNum)
