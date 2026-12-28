@@ -9,6 +9,9 @@ public class DoorHandler : MonoBehaviour
     private Animator animator;
     private Interact interactScript;
     private GameObject keyDelete;
+    [SerializeField] private GameObject soundOpen;
+    [SerializeField] private GameObject soundLocked;
+    [SerializeField] private GameObject soundUnLocked;
     void Start()
     {
         animator = GetComponent<Animator>();
@@ -23,11 +26,13 @@ public class DoorHandler : MonoBehaviour
             {
                 animator.SetBool("isOpen", true);
                 open = true;
+                soundOpen.GetComponent<AudioSource>().Play();
             }
             else
             {
                 animator.SetBool("isOpen", false);
                 open = false;
+                soundOpen.GetComponent<AudioSource>().Play();
             }
         }
         else if(locked)
@@ -40,12 +45,14 @@ public class DoorHandler : MonoBehaviour
                 keyDelete = interactScript.itemInBackpack;
                 interactScript.Drop(interactScript.itemInBackpack.transform);
                 Destroy(keyDelete);
+                soundUnLocked.GetComponent<AudioSource>().Play();
             }
             else
             {
                 print("Playing animation");
                 animator.Play("DoorAnimationLocked");   
                 lockModel.transform.GetComponent<Animator>().Play("LockAnimationIdle");
+                soundLocked.GetComponent<AudioSource>().Play();
             }
         }
     }

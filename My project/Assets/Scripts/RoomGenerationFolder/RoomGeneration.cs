@@ -36,34 +36,36 @@ public class RoomGeneration : MonoBehaviour
     private List<RoomConnection> roomConnections =
     new List<RoomConnection>();
 
+    private Room lastSpecialRoomPrefab = null;
+
     private void Start()
-{
-    Debug.Log("RoomGeneration: Start() is running.");
-
-    if (starterRoom == null)
     {
-        Debug.LogError("Starter Room is not assigned!");
-        return;
+        Debug.Log("RoomGeneration: Start() is running.");
+
+        if (starterRoom == null)
+        {
+            Debug.LogError("Starter Room is not assigned!");
+            return;
+        }
+
+        if (roomPrefabs == null || roomPrefabs.Length == 0)
+        {
+            Debug.LogError("No normal room prefabs assigned!");
+            return;
+        }
+
+        Debug.Log("Starter room: " + starterRoom.name);
+        Debug.Log("Normal prefabs: " + roomPrefabs.Length);
+        Debug.Log("Starting room generation...");
+
+        roomList.Add(starterRoom);
+
+        GenerateRooms();
+        UpdateLoadedRooms();
+
+        Debug.Log("Room generation finished. Total rooms: " + roomList.Count);
     }
 
-    if (roomPrefabs == null || roomPrefabs.Length == 0)
-    {
-        Debug.LogError("No normal room prefabs assigned!");
-        return;
-    }
-
-    Debug.Log("Starter room: " + starterRoom.name);
-    Debug.Log("Normal prefabs: " + roomPrefabs.Length);
-    Debug.Log("Starting room generation...");
-
-    roomList.Add(starterRoom);
-
-    GenerateRooms();
-    UpdateLoadedRooms();
-
-    Debug.Log("Room generation finished. Total rooms: " + roomList.Count);
-
-}
     private bool hasRan = false;
     private void Update()
     {
@@ -102,9 +104,32 @@ public class RoomGeneration : MonoBehaviour
 
             // Prefab selection can be random.
             // Connector selection is always fixed by the prefab.
-            Room prefab = selectedPool[
-                Random.Range(0, selectedPool.Length)
-            ];
+            Room prefab;
+
+            if (isSpecialRoom)
+            {
+                List<Room> availableSpecialRooms = new List<Room>();
+
+                foreach (Room specialRoom in specialRoomPrefabs)
+                {
+                    if (specialRoom != lastSpecialRoomPrefab)
+                    {
+                        availableSpecialRooms.Add(specialRoom);
+                    }
+                }
+
+                prefab = availableSpecialRooms[
+                    Random.Range(0, availableSpecialRooms.Count)
+                ];
+
+                lastSpecialRoomPrefab = prefab;
+            }
+            else
+            {
+                prefab = selectedPool[
+                    Random.Range(0, selectedPool.Length)
+                ];
+            }
 
             Room newRoom = Instantiate(prefab);
 

@@ -8,6 +8,7 @@ public class CarHandler : MonoBehaviour
     private NavMeshAgent agent;
 
     [SerializeField] private GameObject player;
+    [SerializeField] private GameObject soundEngine;
 
     private bool damageStarted = false;
 
@@ -16,6 +17,7 @@ public class CarHandler : MonoBehaviour
         player = GameObject.Find("Player");
         agent = GetComponent<NavMeshAgent>();
         agent.enabled = true;
+        
     }
 
     private void Update()
@@ -31,6 +33,7 @@ public class CarHandler : MonoBehaviour
         {
             damageStarted = true;
             StartCoroutine(DamagePlayer());
+            soundEngine.GetComponent<AudioSource>().Play();
         }
     }
 

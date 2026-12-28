@@ -2462,6 +2462,7 @@ MonoBehaviour:
   slapTime: 3
   bulletModel: {fileID: 8307307707472032915, guid: fb3546ad06b425f6d8315dfa117925a3, type: 3}
   shootPos: {fileID: 8912760398916973079}
+  shootCooldown: 0.3
 --- !u!1 &1537694036651444963
 GameObject:
   m_ObjectHideFlags: 0
@@ -13073,7 +13074,7 @@ Transform:
   m_GameObject: {fileID: 8506970371879691951}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: -0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: -13.386185, y: 1.4892001, z: 19.01191}
+  m_LocalPosition: {x: -13.523, y: 1.4892001, z: 19.01191}
   m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13094,6 +13095,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   buttonModel: {fileID: 6309514108601158322}
   door: {fileID: 1561766049654217374}
+  soundOpen: {fileID: 0}
 --- !u!136 &4202009532392394286
 CapsuleCollider:
   m_ObjectHideFlags: 0

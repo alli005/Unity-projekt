@@ -18,6 +18,8 @@ public class GrogmanControler : MonoBehaviour
     private bool moveCooldown = false;
     private bool hasPlayedAudio = false;
     [SerializeField] private float detectionRange = 20f;
+    [SerializeField] private GameObject footstepSound;
+    private Coroutine footstepsCoroutine;
      private enum EnemyState
     {
         Rushing,
@@ -104,6 +106,7 @@ public class GrogmanControler : MonoBehaviour
         destinationPos = roomGeneration.roomList[roomGeneration.currentRoomIndex+2].transform.position;
         agent.SetDestination(destinationPos);
         StartCoroutine(ForceEndRush());
+        footstepsCoroutine = StartCoroutine(Footsteps());
     }
     private IEnumerator ForceEndRush()
     {
@@ -111,6 +114,7 @@ public class GrogmanControler : MonoBehaviour
         if(agent.enabled == true)
         {
             Despawn();
+            footstepSound.GetComponent<AudioSource>().Stop();
         }
     }
     private void Despawn()
@@ -119,6 +123,12 @@ public class GrogmanControler : MonoBehaviour
         agent.enabled = false;
         transform.position = new Vector3(0f, 0f, 0f);
         eState = EnemyState.Waiting;
+        if (footstepsCoroutine != null)
+        {
+            StopCoroutine(footstepsCoroutine);
+            footstepsCoroutine = null;
+        }
+        footstepSound.GetComponent<AudioSource>().Stop();
     }
 
     private void MoveToNextRoom()
@@ -148,5 +158,13 @@ public class GrogmanControler : MonoBehaviour
         moveCooldown = true;
         yield return new WaitForSeconds(1f);
         moveCooldown = false;
+    }
+    private IEnumerator Footsteps()
+    {
+        while (true)
+        {
+            footstepSound.GetComponent<AudioSource>().Play();
+            yield return new WaitForSeconds(0.35f);
+        }
     }
 }

@@ -1,48 +1,84 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
-    [SerializeField]
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public float sensX;
-    public float sensY;
+    public float sensX = 100f;
+    public float sensY = 100f;
+
     public Transform orientation;
+
+    [SerializeField] private Slider sensitivitySlider;
 
     float yRotation;
     float xRotation;
-    GameObject ui;
+
+    [SerializeField] private GameObject settingsUI;
+    private bool settings = false;
 
     void Start()
     {
-        Cursor.lockState = CursorLockMode.Locked; //Låser musen i mitten
+        // Load saved sensitivity (100 is the default)
+        sensX = PlayerPrefs.GetFloat("Sensitivity", 100f);
+        sensY = sensX;
+
+        // Update slider to saved value
+        sensitivitySlider.value = sensX;
+
+        // Listen for slider changes
+        sensitivitySlider.onValueChanged.AddListener(ChangeSensitivity);
+
+        Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
+
     void Update()
     {
-        float mouseX = Input.GetAxisRaw("Mouse X") * Time.deltaTime * sensX; //tar fram mus inputen för X och Y led.
+        if (!settings)
+        {
+            CameraMovementHandler();
+        }
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (settings == false)
+            {
+                settingsUI.SetActive(true);
+                Cursor.visible = true;
+                Cursor.lockState = CursorLockMode.None;
+                settings = true;
+            }
+            else
+            {
+                settingsUI.SetActive(false);
+                Cursor.visible = false;
+                Cursor.lockState = CursorLockMode.Locked;
+                settings = false;
+            }
+        }
+    }
+
+    void ChangeSensitivity(float value)
+    {
+        sensX = value;
+        sensY = value;
+
+        // Save sensitivity
+        PlayerPrefs.SetFloat("Sensitivity", value);
+        PlayerPrefs.Save();
+    }
+
+    void CameraMovementHandler()
+    {
+        float mouseX = Input.GetAxisRaw("Mouse X") * Time.deltaTime * sensX;
         float mouseY = Input.GetAxisRaw("Mouse Y") * Time.deltaTime * sensY;
 
         yRotation += mouseX;
         xRotation -= mouseY;
-        xRotation = Mathf.Clamp(xRotation, -90f, 90f); // ser till att du inte kan vrida kameran mer än 90 grader upp eller ner.
 
-        transform.rotation = Quaternion.Euler(xRotation, yRotation, 0); // roterar cameran
-        orientation.rotation = Quaternion.Euler(0, yRotation, 0); // roterar spelaren
+        xRotation = Mathf.Clamp(xRotation, -90f, 90f);
 
-        
-
-
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-           // ui.SetActive(true);
-            Cursor.visible = true;
-            Cursor.lockState = CursorLockMode.None;
-        }
-        if (Input.GetMouseButtonDown(0) && Cursor.lockState == CursorLockMode.None)
-        {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
-        }
+        transform.rotation = Quaternion.Euler(xRotation, yRotation, 0);
+        orientation.rotation = Quaternion.Euler(0, yRotation, 0);
     }
 }
-

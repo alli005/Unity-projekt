@@ -45,7 +45,7 @@ public class SpawnLogic : MonoBehaviour
             }
             else
             {
-                if(Random.Range(1, 11) < spawnChance)
+                if(Random.Range(1, 13) < spawnChance)
                 {
                     print("Spawning Grogman");
                     SpawnEntity(roomNum);

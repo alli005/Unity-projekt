@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
@@ -10,8 +9,16 @@ public class VolumeSettings : MonoBehaviour
 
     void Start()
     {
+      
+        float savedVolume = PlayerPrefs.GetFloat("MasterVolume", 1f);
+
+
+        volumeSlider.value = savedVolume;
+
+
         volumeSlider.onValueChanged.AddListener(SetVolume);
-        SetVolume(volumeSlider.value);
+
+        SetVolume(savedVolume);
     }
 
     public void SetVolume(float volume)
@@ -19,5 +26,9 @@ public class VolumeSettings : MonoBehaviour
         float volumeDB = Mathf.Log10(Mathf.Max(volume, 0.0001f)) * 20f;
 
         mixer.SetFloat("MasterVolume", volumeDB);
+
+        // Save volume
+        PlayerPrefs.SetFloat("MasterVolume", volume);
+        PlayerPrefs.Save();
     }
 }
